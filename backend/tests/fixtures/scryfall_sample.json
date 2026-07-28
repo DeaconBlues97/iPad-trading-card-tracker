@@ -1,0 +1,82 @@
+[
+  {
+    "object": "card",
+    "id": "b0faa7f2-b547-42c4-a810-839da50dadfe",
+    "name": "Black Lotus",
+    "lang": "en",
+    "released_at": "1993-08-05",
+    "layout": "normal",
+    "set": "lea",
+    "set_name": "Limited Edition Alpha",
+    "collector_number": "232",
+    "rarity": "rare",
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/b/0/b0faa7f2.jpg",
+      "normal": "https://cards.scryfall.io/normal/front/b/0/b0faa7f2.jpg"
+    },
+    "prices": { "usd": null, "usd_foil": null }
+  },
+  {
+    "object": "card",
+    "id": "aa9c4d55-4c88-4e64-bb18-9e2b1e8e1b3f",
+    "name": "Lightning Bolt",
+    "lang": "en",
+    "released_at": "2010-07-16",
+    "layout": "normal",
+    "set": "m11",
+    "set_name": "Magic 2011",
+    "collector_number": "146",
+    "rarity": "common",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/a/a/aa9c4d55.jpg"
+    },
+    "prices": { "usd": "2.50" }
+  },
+  {
+    "object": "card",
+    "id": "ce711943-c1a1-43a0-8b89-8d169cfb8e06",
+    "name": "Lightning Bolt",
+    "lang": "en",
+    "released_at": "1993-08-05",
+    "layout": "normal",
+    "set": "lea",
+    "set_name": "Limited Edition Alpha",
+    "collector_number": "161",
+    "rarity": "common",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/c/e/ce711943.jpg"
+    },
+    "prices": { "usd": "450.00" }
+  },
+  {
+    "object": "card",
+    "id": "11111111-2222-3333-4444-555555555555",
+    "name": "Delver of Secrets // Insectile Aberration",
+    "lang": "en",
+    "released_at": "2011-09-30",
+    "layout": "transform",
+    "set": "isd",
+    "set_name": "Innistrad",
+    "collector_number": "51",
+    "rarity": "common",
+    "card_faces": [
+      { "image_uris": { "normal": "https://cards.scryfall.io/normal/front/1/1/delver.jpg" } },
+      { "image_uris": { "normal": "https://cards.scryfall.io/normal/back/1/1/delver.jpg" } }
+    ],
+    "prices": { "usd": "0.75" }
+  },
+  {
+    "object": "card",
+    "id": "99999999-8888-7777-6666-555555555555",
+    "name": "Soldier Token",
+    "lang": "en",
+    "released_at": "2020-01-01",
+    "layout": "token",
+    "set": "tthb",
+    "set_name": "Theros Beyond Death Tokens",
+    "collector_number": "3",
+    "rarity": "common",
+    "image_uris": { "normal": "https://cards.scryfall.io/normal/front/9/9/token.jpg" },
+    "prices": {}
+  }
+]
