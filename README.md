@@ -43,6 +43,19 @@ embeds your computer's LAN IP; if your IP changes, `run.sh` regenerates it.
 If you'd rather skip HTTPS entirely: `./run.sh --http` — capture then uses
 the native camera app (no live alignment overlay) which works fine over HTTP.
 
+## Install it as an app on your phone
+
+The tracker is a PWA: once the server is running, open
+`https://<your-LAN-IP>:8443` in Safari on your iPhone/iPad, tap the **Share**
+button, then **Add to Home Screen**. You get a home-screen icon that launches
+full-screen — no Safari chrome — straight into the capture page. The app shell
+is cached by a service worker, so it opens instantly; it still needs your
+computer's server reachable on the network to identify cards and load data
+(everything lives on your machine by design).
+
+Tip: accept the certificate warning in Safari *before* adding to Home Screen.
+For a no-warning experience, trust the certificate first (see below).
+
 ## Using it
 
 - **Capture** — point the camera at a card inside the guide and tap. The
