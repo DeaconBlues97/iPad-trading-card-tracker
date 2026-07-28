@@ -1,0 +1,85 @@
+{
+  "data": [
+    {
+      "id": "base1-4",
+      "name": "Charizard",
+      "number": "4",
+      "rarity": "Rare Holo",
+      "set": {
+        "id": "base1",
+        "name": "Base",
+        "ptcgoCode": "BS",
+        "printedTotal": 102,
+        "releaseDate": "1999/01/09"
+      },
+      "images": {
+        "small": "https://images.pokemontcg.io/base1/4.png",
+        "large": "https://images.pokemontcg.io/base1/4_hires.png"
+      },
+      "tcgplayer": {
+        "url": "https://prices.pokemontcg.io/tcgplayer/base1-4",
+        "updatedAt": "2026/07/27",
+        "prices": {
+          "holofoil": { "low": 200.0, "mid": 320.0, "high": 900.0, "market": 305.5, "directLow": null },
+          "unlimitedHolofoil": { "low": 180.0, "mid": 300.0, "high": 850.0, "market": 290.0, "directLow": null }
+        }
+      },
+      "cardmarket": {
+        "url": "https://prices.pokemontcg.io/cardmarket/base1-4",
+        "updatedAt": "2026/07/27",
+        "prices": { "averageSellPrice": 280.1, "trendPrice": 295.3 }
+      }
+    },
+    {
+      "id": "base1-58",
+      "name": "Pikachu",
+      "number": "58",
+      "rarity": "Common",
+      "set": {
+        "id": "base1",
+        "name": "Base",
+        "ptcgoCode": "BS",
+        "printedTotal": 102,
+        "releaseDate": "1999/01/09"
+      },
+      "images": {
+        "small": "https://images.pokemontcg.io/base1/58.png",
+        "large": "https://images.pokemontcg.io/base1/58_hires.png"
+      },
+      "tcgplayer": {
+        "prices": {
+          "normal": { "low": 1.5, "mid": 5.0, "high": 25.0, "market": 4.2, "directLow": 2.0 }
+        }
+      },
+      "cardmarket": { "prices": { "averageSellPrice": 3.9, "trendPrice": 4.5 } }
+    },
+    {
+      "id": "swsh4-25",
+      "name": "Charizard",
+      "number": "025",
+      "rarity": "Rare",
+      "set": {
+        "id": "swsh4",
+        "name": "Vivid Voltage",
+        "ptcgoCode": "VIV",
+        "printedTotal": 185,
+        "releaseDate": "2020/11/13"
+      },
+      "images": {
+        "small": "https://images.pokemontcg.io/swsh4/25.png",
+        "large": "https://images.pokemontcg.io/swsh4/25_hires.png"
+      },
+      "tcgplayer": {
+        "prices": {
+          "normal": { "low": 0.9, "mid": 2.0, "high": 10.0, "market": 1.8, "directLow": 1.0 },
+          "reverseHolofoil": { "low": 2.0, "mid": 4.5, "high": 20.0, "market": 4.0, "directLow": null }
+        }
+      },
+      "cardmarket": { "prices": { "averageSellPrice": 1.6, "trendPrice": 1.7 } }
+    }
+  ],
+  "page": 1,
+  "pageSize": 250,
+  "count": 3,
+  "totalCount": 3
+}
