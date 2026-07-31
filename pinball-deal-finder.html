@@ -1,0 +1,727 @@
+<title>Pinball Deal Finder — Stern &amp; Jersey Jack</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f7f6f2;
+    --surface: #fcfcfb;
+    --surface-2: #f1efe8;
+    --ink: #16150f;
+    --ink-2: #55534b;
+    --muted: #8a877e;
+    --line: #e3e1d8;
+    --line-strong: #c9c6ba;
+    --accent: #9a5b00;
+    --accent-ink: #7c4a00;
+    --accent-wash: #f6ead6;
+    --good: #0a7d0a;
+    --good-wash: #e4f2e0;
+    --warn: #8a5f00;
+    --warn-wash: #f7ecd2;
+    --bad: #b32c2c;
+    --bad-wash: #f9e5e2;
+    --band: #14120d;
+    --band-ink: #f5e9d0;
+    --band-amber: #ffb02e;
+    --band-dot: rgba(255, 176, 46, 0.10);
+    --bar: #d9a75e;
+    --shadow: 0 1px 2px rgba(22, 21, 15, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --bg: #0d0d0c;
+      --surface: #1a1a18;
+      --surface-2: #232320;
+      --ink: #f5f3ea;
+      --ink-2: #c6c3b4;
+      --muted: #8b897f;
+      --line: #2d2c28;
+      --line-strong: #45443d;
+      --accent: #ffb02e;
+      --accent-ink: #ffb02e;
+      --accent-wash: #2c2416;
+      --good: #3fbf3f;
+      --good-wash: #16290f;
+      --warn: #fab219;
+      --warn-wash: #2e2410;
+      --bad: #f07067;
+      --bad-wash: #331816;
+      --band: #111009;
+      --band-ink: #f5e9d0;
+      --band-amber: #ffb02e;
+      --band-dot: rgba(255, 176, 46, 0.08);
+      --bar: #8a6524;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d0d0c;
+    --surface: #1a1a18;
+    --surface-2: #232320;
+    --ink: #f5f3ea;
+    --ink-2: #c6c3b4;
+    --muted: #8b897f;
+    --line: #2d2c28;
+    --line-strong: #45443d;
+    --accent: #ffb02e;
+    --accent-ink: #ffb02e;
+    --accent-wash: #2c2416;
+    --good: #3fbf3f;
+    --good-wash: #16290f;
+    --warn: #fab219;
+    --warn-wash: #2e2410;
+    --bad: #f07067;
+    --bad-wash: #331816;
+    --band: #111009;
+    --band-ink: #f5e9d0;
+    --band-amber: #ffb02e;
+    --band-dot: rgba(255, 176, 46, 0.08);
+    --bar: #8a6524;
+    --shadow: none;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f7f6f2;
+    --surface: #fcfcfb;
+    --surface-2: #f1efe8;
+    --ink: #16150f;
+    --ink-2: #55534b;
+    --muted: #8a877e;
+    --line: #e3e1d8;
+    --line-strong: #c9c6ba;
+    --accent: #9a5b00;
+    --accent-ink: #7c4a00;
+    --accent-wash: #f6ead6;
+    --good: #0a7d0a;
+    --good-wash: #e4f2e0;
+    --warn: #8a5f00;
+    --warn-wash: #f7ecd2;
+    --bad: #b32c2c;
+    --bad-wash: #f9e5e2;
+    --band: #14120d;
+    --band-ink: #f5e9d0;
+    --band-amber: #ffb02e;
+    --band-dot: rgba(255, 176, 46, 0.10);
+    --bar: #d9a75e;
+    --shadow: 0 1px 2px rgba(22, 21, 15, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+  /* ---- Backglass header band (deliberately dark in both themes) ---- */
+  header {
+    background: var(--band);
+    background-image: radial-gradient(var(--band-dot) 1.5px, transparent 1.5px);
+    background-size: 11px 11px;
+    color: var(--band-ink);
+    padding: 44px 24px 36px;
+    border-bottom: 3px solid var(--band-amber);
+  }
+  .band-inner { max-width: 1060px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--band-amber);
+    margin: 0 0 10px;
+  }
+  header h1 {
+    margin: 0 0 10px;
+    font-size: clamp(30px, 5.5vw, 52px);
+    font-weight: 850;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  header h1 .amber { color: var(--band-amber); }
+  header p.sub {
+    margin: 0;
+    max-width: 62ch;
+    color: rgba(245, 233, 208, 0.75);
+    font-size: 15px;
+  }
+  header p.sub strong { color: var(--band-ink); font-weight: 650; }
+
+  main { max-width: 1060px; margin: 0 auto; padding: 28px 24px 72px; }
+
+  /* ---- Stat tiles ---- */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; margin: 0 0 30px; }
+  .tile {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 16px 12px;
+    box-shadow: var(--shadow);
+  }
+  .tile .k {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 6px;
+  }
+  .tile .v { font-size: 26px; font-weight: 750; line-height: 1.1; margin: 0; }
+  .tile .v.good { color: var(--good); }
+  .tile .d { font-size: 12.5px; color: var(--ink-2); margin: 4px 0 0; }
+
+  /* ---- Section headers ---- */
+  section { margin-top: 44px; }
+  .sec-eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent-ink); margin: 0 0 4px;
+  }
+  section h2 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+  .sec-note { margin: 0 0 18px; color: var(--ink-2); font-size: 14px; max-width: 74ch; }
+
+  /* ---- Filter row ---- */
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 12px; margin: 0 0 14px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  }
+  .chipset { display: flex; gap: 4px; padding: 3px; background: var(--surface-2); border-radius: 6px; }
+  .chip {
+    border: 0; background: transparent; color: var(--ink-2);
+    font: 600 13px/1 system-ui, sans-serif; padding: 7px 12px; border-radius: 4px; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line-strong); }
+  .filters input[type="search"], .filters select {
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line-strong); border-radius: 5px;
+    font: 500 13.5px/1.2 system-ui, sans-serif; padding: 8px 10px;
+  }
+  .filters input[type="search"] { flex: 1 1 150px; min-width: 130px; }
+  .filters label.ck { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--ink-2); font-weight: 550; cursor: pointer; }
+  .chip:focus-visible, .filters input:focus-visible, .filters select:focus-visible, a:focus-visible, .th-sort:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 1px;
+  }
+
+  /* ---- Deal cards ---- */
+  .deals { display: flex; flex-direction: column; gap: 10px; }
+  .deal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 128px 148px 92px;
+    gap: 8px 18px; align-items: center;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+    border-left: 4px solid var(--line-strong);
+  }
+  .deal.r-good  { border-left-color: var(--good); }
+  .deal.r-at    { border-left-color: var(--warn); }
+  .deal.r-above { border-left-color: var(--bad); }
+  .deal.r-scam  { border-left-color: var(--bad); background: var(--bad-wash); }
+  .deal h3 { margin: 0 0 3px; font-size: 16.5px; font-weight: 750; letter-spacing: -0.005em; }
+  .badge {
+    display: inline-block; vertical-align: 2px; margin-left: 7px;
+    font-size: 10px; font-weight: 750; letter-spacing: 0.09em; text-transform: uppercase;
+    padding: 2.5px 7px; border-radius: 99px; border: 1px solid var(--line-strong); color: var(--ink-2);
+  }
+  .badge.mfr-stern { background: var(--accent-wash); border-color: transparent; color: var(--accent-ink); }
+  .badge.mfr-jjp { background: var(--surface-2); }
+  .deal .cond { margin: 0 0 4px; font-size: 13px; color: var(--ink-2); max-width: 68ch; }
+  .deal .meta { margin: 0; font-size: 12px; color: var(--muted); }
+  .deal .meta .src { font-weight: 650; color: var(--ink-2); }
+  .price-block { text-align: right; }
+  .price-block .ask { font-size: 21px; font-weight: 700; line-height: 1.1; }
+  .price-block .ask.unpriced { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+  .price-block .guide { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .delta-block { text-align: right; }
+  .pill {
+    display: inline-block; font-size: 12.5px; font-weight: 750; padding: 3.5px 9px; border-radius: 99px;
+  }
+  .pill.p-good { background: var(--good-wash); color: var(--good); }
+  .pill.p-at { background: var(--warn-wash); color: var(--warn); }
+  .pill.p-above { background: var(--bad-wash); color: var(--bad); }
+  .pill.p-na { background: var(--surface-2); color: var(--muted); }
+  .pill.p-scam { background: var(--bad); color: #fff; }
+  .delta-block .sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  .deal .go {
+    justify-self: end;
+    font-size: 13px; font-weight: 700; color: var(--accent-ink); text-decoration: none;
+    border: 1px solid var(--line-strong); border-radius: 5px; padding: 7px 11px; white-space: nowrap;
+  }
+  .deal .go:hover { background: var(--accent-wash); border-color: var(--accent); }
+  .empty { padding: 26px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 6px; }
+
+  /* ---- Guide table ---- */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 780px; font-size: 13.5px; }
+  thead th {
+    text-align: left; font-size: 10.5px; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line-strong);
+    position: sticky; top: 0; background: var(--surface); z-index: 1;
+  }
+  thead th.num, td.num { text-align: right; }
+  tbody td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover td { background: var(--surface-2); }
+  td .t { font-weight: 650; }
+  td .ed { color: var(--ink-2); font-size: 12.5px; }
+  td.num { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .valcell { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
+  .vbar { height: 5px; border-radius: 3px; background: var(--bar); flex: 0 0 auto; }
+  .trend { font-size: 12px; font-weight: 650; white-space: nowrap; }
+  .trend.up { color: var(--bad); }
+  .trend.down { color: var(--good); }
+  .trend.flat { color: var(--muted); }
+  td a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+  td a:hover { text-decoration: underline; }
+
+  /* ---- Toolkit ---- */
+  .kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .kit-card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .kit-card h3 { margin: 0 0 10px; font-size: 15px; font-weight: 750; }
+  .kit-card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .kit-card li { font-size: 13.5px; }
+  .kit-card a { color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+  .kit-card a:hover { text-decoration: underline; }
+  .kit-card p { font-size: 13.5px; color: var(--ink-2); margin: 0 0 8px; }
+  .kit-card p:last-child { margin-bottom: 0; }
+  .kit-card p strong { color: var(--ink); }
+
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+  footer p { margin: 0 0 8px; max-width: 90ch; }
+
+  @media (max-width: 760px) {
+    .deal { grid-template-columns: minmax(0, 1fr) auto; }
+    .price-block { text-align: left; }
+    .delta-block { text-align: left; }
+    .deal .go { justify-self: start; grid-column: 2; grid-row: 2; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .deal, .tile { transition: border-color 0.15s ease; }
+  }
+</style>
+
+<header>
+  <div class="band-inner">
+    <p class="eyebrow">Stern · Jersey Jack · July 31, 2026</p>
+    <h1>Pinball <span class="amber">Deal Finder</span></h1>
+    <p class="sub">Live listings from <strong>Pinside Classifieds</strong> and <strong>Facebook Marketplace</strong> (plus Mr.&nbsp;Pinball and Craigslist finds), scored against the <strong>Pinside price guide</strong> — the trimmed median asking price over the trailing 12 months. It's a buyer's market right now: games priced $500–1,000 under guide sell fast, while at-guide listings sit.</p>
+  </div>
+</header>
+
+<main>
+  <div class="tiles">
+    <div class="tile"><p class="k">Live listings tracked</p><p class="v" id="stat-listings">—</p><p class="d" id="stat-priced">—</p></div>
+    <div class="tile"><p class="k">Market benchmarks</p><p class="v">78</p><p class="d">51 Stern + 27 JJP title/editions</p></div>
+    <div class="tile"><p class="k">Best verified deal</p><p class="v good" id="stat-best">—</p><p class="d" id="stat-best-d">—</p></div>
+    <div class="tile"><p class="k">Market direction</p><p class="v">Buyer's</p><p class="d">Used prices softening through 2025–26; sellers negotiable</p></div>
+  </div>
+
+  <section id="deals-section">
+    <p class="sec-eyebrow">Section 1</p>
+    <h2>Deal board — listings on the market now</h2>
+    <p class="sec-note">Each card shows every stat the listing exposes: asking price, the Pinside guide median for that exact title + edition, the dollar and percent gap, condition, play count, mods, location, and source. Facebook hides prices from search indexing — open those ads (logged in) to see the number, then judge against the guide figure shown.</p>
+
+    <div class="filters" role="group" aria-label="Filter listings">
+      <div class="chipset" id="mfr-chips">
+        <button class="chip" data-mfr="all" aria-pressed="true">All</button>
+        <button class="chip" data-mfr="Stern" aria-pressed="false">Stern</button>
+        <button class="chip" data-mfr="JJP" aria-pressed="false">Jersey Jack</button>
+      </div>
+      <select id="src-filter" aria-label="Source">
+        <option value="all">All sources</option>
+        <option value="Pinside">Pinside</option>
+        <option value="Facebook">Facebook Marketplace</option>
+        <option value="Mr. Pinball">Mr. Pinball</option>
+        <option value="Craigslist">Craigslist</option>
+        <option value="Dealer">Dealer</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="deal">Best deal first</option>
+        <option value="price-asc">Price: low → high</option>
+        <option value="price-desc">Price: high → low</option>
+        <option value="title">Title A–Z</option>
+      </select>
+      <label class="ck"><input type="checkbox" id="priced-only"> Priced only</label>
+      <input type="search" id="q" placeholder="Search title, city, mods…" aria-label="Search listings">
+    </div>
+
+    <div class="deals" id="deals"></div>
+  </section>
+
+  <section id="guide-section">
+    <p class="sec-eyebrow">Section 2</p>
+    <h2>Price guide — what each machine is actually worth used</h2>
+    <p class="sec-note">Pinside trimmed median asking price, trailing 12 months (July 2026). "Vs new" shows the used median as a share of the current new price — under 100% means used buys beat NIB. These are <em>asking</em> medians; in today's soft market real transactions usually close somewhat below.</p>
+    <div class="filters" role="group" aria-label="Filter price guide">
+      <div class="chipset" id="g-mfr-chips">
+        <button class="chip" data-mfr="all" aria-pressed="true">All</button>
+        <button class="chip" data-mfr="Stern" aria-pressed="false">Stern</button>
+        <button class="chip" data-mfr="JJP" aria-pressed="false">Jersey Jack</button>
+      </div>
+      <input type="search" id="gq" placeholder="Search titles…" aria-label="Search price guide">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Machine</th><th>Mfr</th><th class="num">Year</th>
+            <th class="num">Used median</th><th class="num">New price</th>
+            <th class="num">Vs new</th><th>Trend</th><th>Market page</th>
+          </tr>
+        </thead>
+        <tbody id="guide-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="kit-section">
+    <p class="sec-eyebrow">Section 3</p>
+    <h2>Hunting kit — saved searches &amp; how to negotiate</h2>
+    <div class="kit">
+      <div class="kit-card">
+        <h3>Facebook Marketplace searches</h3>
+        <ul>
+          <li><a href="https://www.facebook.com/marketplace/search?query=stern%20pinball" target="_blank" rel="noopener">Stern pinball — all listings ↗</a></li>
+          <li><a href="https://www.facebook.com/marketplace/search?query=jersey%20jack%20pinball" target="_blank" rel="noopener">Jersey Jack pinball — all listings ↗</a></li>
+          <li><a href="https://www.facebook.com/marketplace/search?query=godzilla%20pinball" target="_blank" rel="noopener">Godzilla pinball ↗</a></li>
+          <li><a href="https://www.facebook.com/marketplace/search?query=jaws%20pinball" target="_blank" rel="noopener">Jaws pinball ↗</a></li>
+          <li><a href="https://www.facebook.com/marketplace/search?query=jurassic%20park%20pinball" target="_blank" rel="noopener">Jurassic Park pinball ↗</a></li>
+          <li><a href="https://www.facebook.com/marketplace/search?query=willy%20wonka%20pinball" target="_blank" rel="noopener">Willy Wonka pinball ↗</a></li>
+          <li><a href="https://www.facebook.com/marketplace/category/arcade-machines/" target="_blank" rel="noopener">Arcade machines category ↗</a></li>
+        </ul>
+      </div>
+      <div class="kit-card">
+        <h3>Pinside &amp; classifieds</h3>
+        <ul>
+          <li><a href="https://pinside.com/pinball/market/classifieds?s=1&amp;ad_what%5B%5D=machine&amp;ad_wantedforsale%5B%5D=forsale&amp;sort_by=ad_time_placed&amp;sort_order=DESC" target="_blank" rel="noopener">Pinside classifieds — newest machines for sale ↗</a></li>
+          <li><a href="https://pinside.com/pinball/market/pricing" target="_blank" rel="noopener">Pinside price guide (all titles) ↗</a></li>
+          <li><a href="https://user.xmission.com/~daina/classified/data/machines_for_sale_recent.html" target="_blank" rel="noopener">Mr. Pinball — recently listed machines ↗</a></li>
+          <li><a href="https://sfbay.craigslist.org/search/sss?query=stern+pinball" target="_blank" rel="noopener">Craigslist (swap subdomain for your metro) ↗</a></li>
+        </ul>
+      </div>
+      <div class="kit-card">
+        <h3>How to read a deal in this market</h3>
+        <p><strong>Offer under guide.</strong> The guide is an <em>asking</em> median and the market is soft — 5–10% under guide is a normal opening offer; sellers of at-guide listings are waiting.</p>
+        <p><strong>HUO + low plays is the premium tier.</strong> Home-use-only with &lt;500 plays justifies guide price; routed games (thousands of plays) should sit well under.</p>
+        <p><strong>Mods rarely return value.</strong> A heavily modded game at guide price means the mods are free — nice, but don't pay extra for them.</p>
+        <p><strong>Stern reruns deflate originals.</strong> Reruns of JP, Iron Maiden, Godzilla and Metallica push used prices of first-run games down — leverage for buyers.</p>
+        <p><strong>Too-good = verify in person.</strong> Anything ~40% under market (see the flagged Jaws 50th) is a scam until you've put eyes and hands on it. Never wire a deposit sight-unseen.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Data provenance.</strong> Compiled July 31, 2026. Market values: Pinside price guide (trimmed median asking price, trailing 12 months) via indexed market pages; pinballprices.com sold-price history cross-checked where available. Listings: Pinside Classifieds, Facebook Marketplace, Mr. Pinball classifieds, Craigslist, and dealer pages as indexed by search — Facebook and Pinside block automated retrieval, so some ads show "price on ad" and details reflect the listing snapshot, not live state. Listings move fast; verify price and availability at the source link.</p>
+    <p>Trend arrows: ▼ falling (buyer leverage) · ▲ rising · — flat. Deal ratings compare asking price to the guide median for the same title and edition: <span class="pill p-good">Good deal</span> ≥4% under guide · <span class="pill p-at">At market</span> within ±4–6% · <span class="pill p-above">Above market</span> &gt;6% over.</p>
+  </footer>
+</main>
+
+<script>
+  const fmt = n => n == null ? '—' : '$' + n.toLocaleString('en-US');
+
+  // ---- Live listings (July 31, 2026 snapshot) ----
+  const LISTINGS = [
+    { t: 'Godzilla', ed: 'Premium', mfr: 'Stern', yr: 2021, ask: 9000, market: 8600,
+      cond: 'HUO, ~1,200 plays. Factory topper, Stern shaker, HD glass, flaming speaker lights, Kenwood speaker upgrade. Price firm.',
+      loc: 'Rochester, MN area', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/ad/216859' },
+    { t: 'Godzilla', ed: 'Premium', mfr: 'Stern', yr: 2021, ask: null, market: 8600,
+      cond: 'HUO, ~180 lifetime plays, smoke-free climate-controlled home. Shaker, Cliffy protectors, Stumblor Tokyo Neon sign, Forcefield LED mod, Titan rubbers.',
+      loc: 'Santa Rosa Beach, FL', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/ad/217205' },
+    { t: 'Godzilla', ed: 'Premium — "Ultimate" build', mfr: 'Stern', yr: 2021, ask: null, market: 8600,
+      cond: 'HUO, ~750 plays, original owner. Full Stumblor package (3 buildings + Tokyo sign), Lolly UFO, Pinsound with speaker lighting, HD glass, Stern topper.',
+      loc: 'Marietta, GA', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/ad/218080' },
+    { t: 'Godzilla', ed: '70th Anniversary Premium', mfr: 'Stern', yr: 2024, ask: null, market: null,
+      cond: '55 plays. Includes 1-of-10 black &amp; white topper made and signed by Tim Proctor. New price ref: $9,999.',
+      loc: '—', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/ad/194662' },
+    { t: 'Godzilla', ed: 'LE', mfr: 'Stern', yr: 2021, ask: null, market: 12957,
+      cond: 'New in box (NIB).',
+      loc: '—', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/ad/205231' },
+    { t: 'Jaws', ed: 'Premium', mfr: 'Stern', yr: 2024, ask: 8995, market: 8600,
+      cond: 'HUO, under 200 plays, OBO. Pinball Life speakers + lights, subwoofer, shaker, art blades, custom shooter rod, upgraded 3D glasses, chum-line fix. At guide with the mods thrown in free.',
+      loc: '—', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/ad/185851' },
+    { t: 'Jaws', ed: '50th Anniversary Premium', mfr: 'Stern', yr: 2025, ask: 9500, market: 9163,
+      cond: '~250 plays. Kenwood speakers, expression lights, shaker. Listed Feb 2026 — sale pending.',
+      loc: 'Menomonee Falls, WI', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/archive/210265', pending: true },
+    { t: 'Jaws', ed: '50th Anniversary Premium — heavily modded', mfr: 'Stern', yr: 2025, ask: null, market: 9163,
+      cond: '"Heavily modded, many custom upgrades." Listed mid-July 2026.',
+      loc: '—', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/archive/218111' },
+    { t: 'Jaws', ed: '50th "Spielberg Edition"', mfr: 'Stern', yr: 2025, ask: 5550, market: 9163, scam: true,
+      cond: '~40% under market and "price firm, pending" — treat as a scam until verified in person. Never send a deposit sight-unseen.',
+      loc: 'Clarkston, MI', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds' },
+    { t: 'Jaws', ed: 'LE', mfr: 'Stern', yr: 2024, ask: 13000, market: 12995,
+      cond: 'HUO, dealer-sold (San Diego Amusements). Exactly at guide.',
+      loc: 'San Diego, CA', src: 'Dealer', url: 'https://sdamusements.com/products/stern-jaws-le-huo' },
+    { t: 'Jurassic Park', ed: 'Premium', mfr: 'Stern', yr: 2019, ask: 13000, market: 8000,
+      cond: 'Modded, OBO. Listed well above the $8,000 guide median — reruns have deflated first-run JP prices.',
+      loc: 'Frederick, MD', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/archive/191021' },
+    { t: 'Metallica', ed: 'Pro', mfr: 'Stern', yr: 2013, ask: 7500, market: 5500,
+      cond: 'OBO.',
+      loc: 'Brooklyn Park, MN', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/ad/189353' },
+    { t: 'Metallica Remastered', ed: 'Premium', mfr: 'Stern', yr: 2024, ask: 8900, market: 8600,
+      cond: 'Original-owner trade-in, "basically brand new" — 39 lifetime plays. ~13% under the ~$10,199 new price for a near-NIB game.',
+      loc: 'Macungie, PA', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/ad/204817' },
+    { t: 'Metallica', ed: 'Premium', mfr: 'Stern', yr: 2013, ask: 8500, market: 7250,
+      cond: 'HUO. Craigslist listing, downtown San Jose.',
+      loc: 'San Jose, CA', src: 'Craigslist', url: 'https://sfbay.craigslist.org/search/sss?query=stern+pinball' },
+    { t: 'King Kong: Myth of Terror Island', ed: 'LE #231/932', mfr: 'Stern', yr: 2025, ask: 9500, market: 10775,
+      cond: 'HUO, first owner, 451 plays, non-smoking home. Best verified discount on the board — a 2025 LE at ~12% under guide.',
+      loc: '—', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/ad/193931' },
+    { t: 'The Uncanny X-Men', ed: 'LE', mfr: 'Stern', yr: 2024, ask: 9899, market: 9200,
+      cond: 'Loaded with mods, 197 plays. Stern + Raiden fixes applied.',
+      loc: '—', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/ad/182425' },
+    { t: 'Venom', ed: 'Pro', mfr: 'Stern', yr: 2023, ask: null, market: 4500,
+      cond: 'Excellent condition. Venom Pro is the cheapest way into a modern Stern — guide sits ~36% under original MSRP.',
+      loc: 'Sussex, WI', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/ad/185986' },
+    { t: 'Deadpool', ed: 'Premium', mfr: 'Stern', yr: 2018, ask: null, market: 7800,
+      cond: 'First owner, ~400 plays.',
+      loc: '—', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/ad/193313' },
+    { t: 'Foo Fighters', ed: 'Premium', mfr: 'Stern', yr: 2023, ask: null, market: 7200,
+      cond: 'Dealer ad, nationwide shipping. Factory topper, expression lighting, side armor, shooter knob.',
+      loc: '—', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/ad/160972' },
+    { t: 'Aerosmith', ed: 'LE', mfr: 'Stern', yr: 2017, ask: 10000, market: null,
+      cond: 'Mr. Pinball classifieds — no Pinside benchmark pulled for this edition.',
+      loc: '—', src: 'Mr. Pinball', url: 'https://user.xmission.com/~daina/classified/data/machines_for_sale.html' },
+    { t: 'Aerosmith', ed: 'Premium', mfr: 'Stern', yr: 2017, ask: 8500, market: null,
+      cond: 'Mr. Pinball classifieds — no Pinside benchmark pulled for this edition.',
+      loc: '—', src: 'Mr. Pinball', url: 'https://user.xmission.com/~daina/classified/data/machines_for_sale.html' },
+    { t: 'Godzilla', ed: 'Premium', mfr: 'Stern', yr: 2021, ask: 9000, market: 8600,
+      cond: 'HUO, second owner, OBO.',
+      loc: 'Georgia', src: 'Mr. Pinball', url: 'https://user.xmission.com/~daina/classified/data/machines_for_sale.html' },
+    { t: 'Teenage Mutant Ninja Turtles', ed: 'Premium', mfr: 'Stern', yr: 2020, ask: null, market: null,
+      cond: 'HUO, very clean, plays strong. Trades accepted, shipping available (seller is sandiegoamusements.com; new reference price $8,999). Pro guide median is $5,100 for scale.',
+      loc: 'San Diego, CA', src: 'Facebook', url: 'https://www.facebook.com/marketplace/item/1287460339161640/' },
+    { t: 'Dale Jr.', ed: 'LE', mfr: 'Stern', yr: 2007, ask: null, market: null,
+      cond: 'Players condition, ex-arcade.',
+      loc: 'Kirkwood, NY', src: 'Facebook', url: 'https://www.facebook.com/marketplace/item/969928224876277/' },
+    { t: 'NASCAR', ed: '—', mfr: 'Stern', yr: 2005, ask: null, market: null,
+      cond: 'Fully gone through, fully working.',
+      loc: 'Altoona, PA', src: 'Facebook', url: 'https://www.facebook.com/marketplace/item/1889761561764247/' },
+    { t: 'Monopoly', ed: '—', mfr: 'Stern', yr: 2001, ask: null, market: null,
+      cond: 'Very good, plays perfect. Sale or trade.',
+      loc: 'Bay City, MI', src: 'Facebook', url: 'https://www.facebook.com/marketplace/item/1355968778784380/' },
+    { t: 'Elvis', ed: '—', mfr: 'Stern', yr: 2004, ask: null, market: null,
+      cond: 'Excellent, plays great.',
+      loc: 'Newtown Grant, PA', src: 'Facebook', url: 'https://www.facebook.com/marketplace/item/10046837135352863/' },
+    { t: 'Supreme', ed: '1 of 100', mfr: 'Stern', yr: 2018, ask: null, market: null,
+      cond: 'Collectible — one of 100 made.',
+      loc: 'Wichita, KS', src: 'Facebook', url: 'https://www.facebook.com/marketplace/item/1374698417294570/' },
+    // ---- Jersey Jack ----
+    { t: 'Dialed In', ed: 'LE', mfr: 'JJP', yr: 2017, ask: null, market: 6500, pending: true,
+      cond: 'One owner, ex-Cactus Jacks Arcade, 8,573 lifetime plays, very good condition. Sale pending. Routed game — should price well under guide.',
+      loc: 'Oklahoma City, OK', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds/ad/198969' },
+    { t: 'Dialed In', ed: 'LE', mfr: 'JJP', yr: 2017, ask: 9000, market: 6500,
+      cond: 'HUO, excellent. Listed ~38% over the guide median.',
+      loc: '—', src: 'Mr. Pinball', url: 'https://user.xmission.com/~daina/classified/data/machines_for_sale.html' },
+    { t: 'Willy Wonka', ed: 'LE', mfr: 'JJP', yr: 2019, ask: null, market: 8500,
+      cond: 'HUO, low plays, no issues. Wonka has fallen ~30% from 2023 — good leverage.',
+      loc: 'Minneapolis, MN', src: 'Facebook', url: 'https://www.facebook.com/marketplace/item/1113290683439017/' },
+    { t: 'Willy Wonka', ed: 'LE — NIB', mfr: 'JJP', yr: 2019, ask: 22000, market: 8500,
+      cond: 'New in box, free shipping, dealer. Collector NIB pricing — 2.6× the used-LE guide.',
+      loc: 'Charlotte, NC', src: 'Dealer', url: 'https://pinside.com/pinball/market/classifieds' },
+    { t: 'Elton John', ed: 'Collectors Edition — NIB', mfr: 'JJP', yr: 2023, ask: 15000, market: 12500,
+      cond: 'New in box at MSRP. Used CE guide is $12,500 — buying used saves ~$2,500.',
+      loc: '—', src: 'Mr. Pinball', url: 'https://user.xmission.com/~daina/classified/data/machines_for_sale.html' },
+    { t: 'Harry Potter', ed: 'Wizard Edition', mfr: 'JJP', yr: 2025, ask: null, market: 12000,
+      cond: 'One owner, HUO, "plays great no issues." 6 Wizard + 10 Collectors ads live on Pinside — supply favors buyers.',
+      loc: '—', src: 'Pinside', url: 'https://pinside.com/pinball/market/classifieds' },
+  ];
+
+  // ---- Price guide benchmarks (Pinside trimmed median asking, trailing 12mo, July 2026) ----
+  const GUIDE = [
+    ['Godzilla','Pro','Stern',2021,5900,6999,'down','https://pinside.com/pinball/machine/godzilla-pro/market'],
+    ['Godzilla','Premium','Stern',2021,8600,9699,'flat','https://pinside.com/pinball/machine/godzilla-premium/market'],
+    ['Godzilla','LE','Stern',2021,12957,null,'up','https://pinside.com/pinball/machine/godzilla-limited-edition'],
+    ['Jaws','Pro','Stern',2024,6000,6999,'down','https://pinside.com/pinball/machine/jaws-pro/market'],
+    ['Jaws','Premium','Stern',2024,8600,9699,'down','https://pinside.com/pinball/machine/jaws-premium/market'],
+    ['Jaws','LE','Stern',2024,12995,12999,'flat','https://pinside.com/pinball/machine/jaws-le'],
+    ['Jaws','50th Anniversary Premium','Stern',2025,9163,9999,'flat','https://pinside.com/pinball/machine/jaws-50th-anniversary-premium'],
+    ['Jurassic Park','Pro','Stern',2019,5800,6999,'down','https://pinside.com/pinball/machine/jurassic-park-stern/market'],
+    ['Jurassic Park','Premium','Stern',2019,8000,9699,'down','https://pinside.com/pinball/machine/jurassic-park-premium'],
+    ['Jurassic Park','LE','Stern',2019,11000,null,'flat','https://pinside.com/pinball/machine/jurassic-park-limited-edition'],
+    ['Jurassic Park','30th Anniversary LE','Stern',2023,12000,12999,'flat','https://pinside.com/pinball/machine/jurassic-park-30th'],
+    ['Deadpool','Pro','Stern',2018,5700,6999,'flat','https://pinside.com/pinball/machine/deadpool-pro'],
+    ['Deadpool','Premium','Stern',2018,7800,9699,'flat','https://pinside.com/pinball/machine/deadpool-premium/market'],
+    ['Deadpool','LE','Stern',2018,10500,null,'flat','https://pinside.com/pinball/machine/deadpool-limited-edition/'],
+    ['Iron Maiden','Pro','Stern',2018,5600,6999,'up','https://pinside.com/pinball/machine/iron-maiden-legacy-of-the-beast'],
+    ['Iron Maiden','Premium','Stern',2018,7583,9699,'up','https://pinside.com/pinball/machine/iron-maiden-legacy-of-the-beast-premium'],
+    ['Iron Maiden','LE','Stern',2018,11250,null,'up','https://pinside.com/pinball/machine/iron-maiden-legacy-of-the-beast-le'],
+    ['Foo Fighters','Pro','Stern',2023,5200,6999,'down','https://pinside.com/pinball/machine/foo-fighters-pro'],
+    ['Foo Fighters','Premium','Stern',2023,7200,9499,'down','https://pinside.com/pinball/machine/foo-fighters-premium/'],
+    ['Foo Fighters','LE','Stern',2023,9100,null,'down','https://pinside.com/pinball/machine/foo-fighters-le/'],
+    ['James Bond 007','Pro','Stern',2022,5500,6999,'down','https://pinside.com/pinball/machine/james-bond-007-pro/market'],
+    ['James Bond 007','Premium','Stern',2022,7500,9699,'down','https://pinside.com/pinball/machine/james-bond-007-premium'],
+    ['James Bond 007','LE','Stern',2022,9800,null,'down','https://pinside.com/pinball/machine/james-bond-007-le'],
+    ['Venom','Pro','Stern',2023,4500,6999,'down','https://pinside.com/pinball/machine/venom'],
+    ['Metallica','Pro','Stern',2013,5500,null,'flat','https://pinside.com/pinball/machine/metallica'],
+    ['Metallica','Premium','Stern',2013,7250,null,'down','https://pinside.com/pinball/machine/metallica-premium'],
+    ['Metallica: Master of Puppets','LE','Stern',2013,9750,null,'flat','https://pinside.com/pinball/machine/metallica-le/'],
+    ['Metallica Remastered','Premium','Stern',2024,8600,10199,'flat','https://pinside.com/pinball/machine/metallica-remastered'],
+    ['Metallica Remastered','LE','Stern',2024,14500,12999,'up','https://pinside.com/pinball/machine/metallica-remastered-le'],
+    ['Star Wars','Pro','Stern',2017,5000,null,'down','https://pinside.com/pinball/machine/star-wars-stern/market'],
+    ['Star Wars','Premium','Stern',2017,7200,null,'down','https://pinside.com/pinball/machine/star-wars-stern-premium'],
+    ['Ghostbusters','Pro','Stern',2016,6700,null,'up','https://pinside.com/pinball/machine/ghostbusters'],
+    ['Ghostbusters','Premium','Stern',2016,10275,null,'up','https://pinside.com/pinball/machine/ghostbuster-premium/market'],
+    ['Ghostbusters','LE','Stern',2016,15248,null,'up','https://pinside.com/pinball/machine/ghostbuster-le/'],
+    ['Stranger Things','Pro','Stern',2019,5995,null,'flat','https://pinside.com/pinball/machine/stern-stranger-things-pro'],
+    ['Stranger Things','Premium','Stern',2019,8175,null,'flat','https://pinside.com/pinball/machine/stern-stranger-things-premium/market'],
+    ['Stranger Things','LE','Stern',2019,11500,null,'flat','https://pinside.com/pinball/machine/stern-stranger-things-le'],
+    ['The Mandalorian','Pro','Stern',2021,5000,null,'down','https://pinside.com/pinball/machine/stern-the-mandalorian-pro/market'],
+    ['Teenage Mutant Ninja Turtles','Pro','Stern',2020,5100,null,'down','https://pinside.com/pinball/machine/teenage-mutant-ninja-turtles-stern'],
+    ['John Wick','Pro','Stern',2024,5600,6999,'down','https://pinside.com/pinball/machine/john-wick'],
+    ['John Wick','Premium','Stern',2024,7799,9699,'down','https://pinside.com/pinball/machine/john-wick-premium'],
+    ['John Wick','LE','Stern',2024,9800,12999,'down','https://pinside.com/pinball/machine/john-wick-limited'],
+    ['The Uncanny X-Men','Pro','Stern',2024,5700,6999,'down','https://pinside.com/pinball/machine/uncanny-x-men-pro'],
+    ['The Uncanny X-Men','Premium','Stern',2024,7800,9699,'down','https://pinside.com/pinball/machine/uncanny-x-men-premium'],
+    ['The Uncanny X-Men','LE','Stern',2024,9200,12999,'down','https://pinside.com/pinball/machine/uncanny-x-men-le'],
+    ['Dungeons & Dragons: The Tyrant’s Eye','Pro','Stern',2025,6000,6999,'flat','https://pinside.com/pinball/machine/dungeons-and-dragons-the-tyrants-eye'],
+    ['Dungeons & Dragons: The Tyrant’s Eye','Premium','Stern',2025,8200,9699,'flat','https://pinside.com/pinball/machine/dungeons-and-dragons-the-tyrants-eye-premium'],
+    ['Dungeons & Dragons: The Tyrant’s Eye','LE','Stern',2025,11000,12999,'flat','https://pinside.com/pinball/machine/dungeons-and-dragons-the-tyrants-eye-le'],
+    ['King Kong: Myth of Terror Island','Pro','Stern',2025,6300,6999,'flat','https://pinside.com/pinball/machine/king-kong-myth-of-terror-island-pro'],
+    ['King Kong: Myth of Terror Island','Premium','Stern',2025,8500,9699,'flat','https://pinside.com/pinball/machine/king-kong-myth-of-terror-island-premium'],
+    ['King Kong: Myth of Terror Island','LE','Stern',2025,10775,12999,'down','https://pinside.com/pinball/machine/king-kong-myth-of-terror-island-le'],
+    // ---- JJP ----
+    ['Wizard of Oz','Standard','JJP',2013,9450,null,'flat','https://pinside.com/pinball/machine/wizard-of-oz'],
+    ['Wizard of Oz','Emerald City LE','JJP',2013,9450,null,'flat','https://pinside.com/pinball/machine/wizard-of-oz-ecle'],
+    ['Wizard of Oz','75th Anniversary LE','JJP',2014,11000,null,'flat','https://www.pinballprices.com/average-prices/wizard-of-oz-(75th-anniversary-le)'],
+    ['Wizard of Oz','Yellow Brick Road LE','JJP',2019,12000,null,'flat','https://pinside.com/pinball/machine/wizard-of-oz-yellow-brick-road-le'],
+    ['The Hobbit','Standard','JJP',2016,8300,null,'flat','https://pinside.com/pinball/machine/the-hobbit'],
+    ['The Hobbit','Smaug / Black Arrow SE','JJP',2016,6500,null,'flat','https://pinside.com/pinball/forum/topic/best-price-on-hobbit'],
+    ['Dialed In','Standard / LE','JJP',2017,6500,null,'flat','https://pinside.com/pinball/machine/dialed-in'],
+    ['Pirates of the Caribbean','Standard','JJP',2018,17999,null,'up','https://pinside.com/pinball/machine/jjp-pirates-of-the-caribbean'],
+    ['Pirates of the Caribbean','LE','JJP',2018,21172,null,'up','https://pinside.com/pinball/machine/jjp-pirates-of-the-caribbean-le/market'],
+    ['Pirates of the Caribbean','CE','JJP',2018,27500,null,'up','https://pinside.com/pinball/machine/pirates-of-the-caribbean-ce'],
+    ['Willy Wonka','Standard','JJP',2019,6900,null,'down','https://pinside.com/pinball/machine/willy-wonka-and-the-chocolate-factory-standard'],
+    ['Willy Wonka','LE','JJP',2019,8500,null,'down','https://pinside.com/pinball/machine/willy-wonka-and-the-chocolate-factory-le'],
+    ['Willy Wonka','CE','JJP',2019,12200,null,'down','https://pinside.com/pinball/machine/willy-wonka-and-the-chocolate-factory-ce'],
+    ['Guns N’ Roses','SE','JJP',2020,5000,null,'down','https://pinside.com/pinball/machine/jjp-guns-n-roses-se'],
+    ['Guns N’ Roses','LE','JJP',2020,6326,9000,'down','https://pinside.com/pinball/machine/jjp-guns-n-roses-le'],
+    ['Guns N’ Roses','CE','JJP',2020,10000,null,'down','https://pinside.com/pinball/machine/jjp-guns-n-roses-ce'],
+    ['Toy Story 4','LE','JJP',2022,7200,9999,'down','https://pinside.com/pinball/machine/jjp-toy-story-4-le'],
+    ['Toy Story 4','CE','JJP',2022,8950,14999,'down','https://pinside.com/pinball/machine/jjp-toy-story-4-ce'],
+    ['The Godfather','LE','JJP',2023,7500,12000,'down','https://pinside.com/pinball/machine/jjp-godfather-le'],
+    ['The Godfather','CE','JJP',2023,8999,null,'down','https://pinside.com/pinball/machine/jjp-godfather-ce'],
+    ['Elton John','Platinum Edition','JJP',2023,10300,12000,'flat','https://pinside.com/pinball/machine/elton-john-pe'],
+    ['Elton John','CE','JJP',2023,12500,null,'flat','https://pinside.com/pinball/machine/elton-john-ce'],
+    ['Avatar: The Battle for Pandora','LE','JJP',2024,12000,12000,'flat','https://pinside.com/pinball/machine/avatar-battle-for-pandora-le'],
+    ['Avatar: The Battle for Pandora','CE','JJP',2024,12500,15000,'down','https://pinside.com/pinball/machine/avatar-battle-for-pandora-ce'],
+    ['Harry Potter','Arcade Edition','JJP',2025,9999,9999,'flat','https://pinside.com/pinball/machine/harry-potter'],
+    ['Harry Potter','Wizard Edition','JJP',2025,12000,11999,'flat','https://pinside.com/pinball/machine/harry-potter-wizard-edition'],
+    ['Harry Potter','Collectors Edition','JJP',2025,14500,14999,'flat','https://pinside.com/pinball/machine/harry-potter-collectors-edition'],
+    ['Sonic the Hedgehog','Arcade / SE / CE','JJP',2026,null,9999,'flat','https://jerseyjackpinball.com/products/sonic-special-edition'],
+  ];
+
+  function rate(l) {
+    if (l.scam) return { k: 'scam', cls: 'r-scam', pill: 'p-scam', label: 'Verify — scam risk' };
+    if (l.ask == null && l.market == null) return { k: 'na', cls: '', pill: 'p-na', label: 'Price on ad' };
+    if (l.ask == null) return { k: 'na', cls: '', pill: 'p-na', label: 'Price on ad' };
+    if (l.market == null) return { k: 'na', cls: '', pill: 'p-na', label: 'No benchmark' };
+    const d = (l.ask - l.market) / l.market;
+    if (d <= -0.04) return { k: 'good', cls: 'r-good', pill: 'p-good', label: 'Good deal', d };
+    if (d <= 0.06) return { k: 'at', cls: 'r-at', pill: 'p-at', label: 'At market', d };
+    return { k: 'above', cls: 'r-above', pill: 'p-above', label: 'Above market', d };
+  }
+
+  const state = { mfr: 'all', src: 'all', sort: 'deal', pricedOnly: false, q: '', gMfr: 'all', gq: '' };
+
+  function dealSortKey(l) {
+    const r = rate(l);
+    if (r.d != null) return r.d;
+    return l.scam ? 99 : 10; // unknowns last, scam very last among knowns
+  }
+
+  function renderDeals() {
+    const q = state.q.toLowerCase();
+    let rows = LISTINGS.filter(l =>
+      (state.mfr === 'all' || l.mfr === state.mfr) &&
+      (state.src === 'all' || l.src === state.src) &&
+      (!state.pricedOnly || l.ask != null) &&
+      (!q || (l.t + ' ' + l.ed + ' ' + l.loc + ' ' + l.cond).toLowerCase().includes(q))
+    );
+    if (state.sort === 'deal') rows.sort((a, b) => dealSortKey(a) - dealSortKey(b));
+    if (state.sort === 'price-asc') rows.sort((a, b) => (a.ask ?? 1e9) - (b.ask ?? 1e9));
+    if (state.sort === 'price-desc') rows.sort((a, b) => (b.ask ?? -1) - (a.ask ?? -1));
+    if (state.sort === 'title') rows.sort((a, b) => a.t.localeCompare(b.t));
+
+    const el = document.getElementById('deals');
+    if (!rows.length) { el.innerHTML = '<div class="empty">No listings match these filters.</div>'; return; }
+    el.innerHTML = rows.map(l => {
+      const r = rate(l);
+      const mfrLabel = l.mfr === 'JJP' ? 'Jersey Jack' : 'Stern';
+      const deltaTxt = r.d != null
+        ? `<span class="pill ${r.pill}">${r.label} · ${r.d > 0 ? '+' : ''}${Math.round(r.d * 100)}%</span>
+           <div class="sub mono">${r.d > 0 ? '+' : '−'}$${Math.abs(l.ask - l.market).toLocaleString('en-US')} vs guide</div>`
+        : `<span class="pill ${r.pill}">${r.label}</span>`;
+      return `<article class="deal ${r.cls}">
+        <div>
+          <h3>${l.t} · ${l.ed}<span class="badge ${l.mfr === 'JJP' ? 'mfr-jjp' : 'mfr-stern'}">${mfrLabel}</span>${l.pending ? '<span class="badge">Sale pending</span>' : ''}</h3>
+          <p class="cond">${l.cond}</p>
+          <p class="meta"><span class="src">${l.src}</span> · ${l.loc} · ${l.yr}</p>
+        </div>
+        <div class="price-block">
+          ${l.ask != null ? `<div class="ask mono">${fmt(l.ask)}</div>` : '<div class="ask unpriced">Price on ad</div>'}
+          <div class="guide mono">${l.market != null ? 'guide ' + fmt(l.market) : 'no guide median'}</div>
+        </div>
+        <div class="delta-block">${deltaTxt}</div>
+        <a class="go" href="${l.url}" target="_blank" rel="noopener">View ad ↗</a>
+      </article>`;
+    }).join('');
+  }
+
+  function renderGuide() {
+    const q = state.gq.toLowerCase();
+    const max = 27500;
+    const rows = GUIDE.filter(g =>
+      (state.gMfr === 'all' || g[2] === state.gMfr) &&
+      (!q || (g[0] + ' ' + g[1]).toLowerCase().includes(q))
+    );
+    document.getElementById('guide-body').innerHTML = rows.map(g => {
+      const [t, ed, mfr, yr, used, nu, trend, url] = g;
+      const vsNew = used != null && nu != null ? Math.round(used / nu * 100) + '%' : '—';
+      const tGlyph = trend === 'up' ? '▲ rising' : trend === 'down' ? '▼ falling' : '— flat';
+      const w = used != null ? Math.max(3, Math.round(used / max * 110)) : 0;
+      return `<tr>
+        <td><span class="t">${t}</span> <span class="ed">${ed}</span></td>
+        <td>${mfr === 'JJP' ? 'Jersey Jack' : 'Stern'}</td>
+        <td class="num">${yr}</td>
+        <td class="num"><span class="valcell">${used != null ? `<span class="vbar" style="width:${w}px"></span>` : ''}${used != null ? fmt(used) : 'too new'}</span></td>
+        <td class="num">${nu != null ? fmt(nu) : '—'}</td>
+        <td class="num">${vsNew}</td>
+        <td><span class="trend ${trend}">${tGlyph}</span></td>
+        <td><a href="${url}" target="_blank" rel="noopener">Pinside ↗</a></td>
+      </tr>`;
+    }).join('');
+  }
+
+  // Stats
+  (function () {
+    document.getElementById('stat-listings').textContent = LISTINGS.length;
+    const priced = LISTINGS.filter(l => l.ask != null).length;
+    document.getElementById('stat-priced').textContent = priced + ' with visible prices · ' + (LISTINGS.length - priced) + ' price-on-ad';
+    const best = LISTINGS.filter(l => !l.scam && l.ask != null && l.market != null)
+      .map(l => ({ l, d: (l.ask - l.market) / l.market })).sort((a, b) => a.d - b.d)[0];
+    document.getElementById('stat-best').textContent = Math.round(best.d * 100) + '% under guide';
+    document.getElementById('stat-best-d').textContent = best.l.t + ' ' + best.l.ed + ' — ' + fmt(best.l.ask) + ' vs ' + fmt(best.l.market) + ' guide';
+  })();
+
+  // Wiring
+  document.getElementById('mfr-chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    state.mfr = b.dataset.mfr;
+    document.querySelectorAll('#mfr-chips .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    renderDeals();
+  });
+  document.getElementById('g-mfr-chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    state.gMfr = b.dataset.mfr;
+    document.querySelectorAll('#g-mfr-chips .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    renderGuide();
+  });
+  document.getElementById('src-filter').addEventListener('change', e => { state.src = e.target.value; renderDeals(); });
+  document.getElementById('sort').addEventListener('change', e => { state.sort = e.target.value; renderDeals(); });
+  document.getElementById('priced-only').addEventListener('change', e => { state.pricedOnly = e.target.checked; renderDeals(); });
+  document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; renderDeals(); });
+  document.getElementById('gq').addEventListener('input', e => { state.gq = e.target.value; renderGuide(); });
+
+  renderDeals();
+  renderGuide();
+</script>
